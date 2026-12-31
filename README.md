@@ -64,8 +64,7 @@ memory.write(episode)                              # an Episode carrying the pos
 
 ## REPRISE: Lucky Wins
 
-Code for *Learning When to Trust a Result in Autonomous Machine Learning Research* (under
-review).
+Code for *Learning When to Trust a Result in Autonomous Machine Learning Research* (in progress).
 
 **REPRISE** applies DEC-MEM's idea to wins. It runs as the agent of an
 [MLS-Bench](https://github.com/Imbernoulli/MLS-Bench) task, re-measures promising candidates on
@@ -107,12 +106,6 @@ must report `test_acc` for each setting. Generated code runs without a sandbox.
       archivePrefix={arXiv},
       primaryClass={cs.LG},
       url={https://arxiv.org/abs/2612.14007},
-}
-
-@misc{reprise,
-  title  = {Learning When to Trust a Result in Autonomous Machine Learning Research},
-  author = {Anonymous},
-  note   = {Under review}
 }
 ```
 
