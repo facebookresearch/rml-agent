@@ -1,0 +1,14 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+_extends: ../base.yaml
+# Minimal end-to-end check: one DEC-MEM stream with no LLM (model "none":
+# seeded random proposals). Exercises attribution, writing and retrieval
+# without an endpoint. Not a reproduction of any reported number.
+name: smoke
+n_episodes: 30
+seeds: [0]
+workers: 1
+models: ["none"]

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.cache/
+.venv/
+*.env
+results/
+runs/

@@ -1,0 +1,15 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+_extends: ../base.yaml
+# One DEC-MEM stream at seed 0 against your endpoint: the quickest way to check
+# that the endpoint, the model name and the prompts are wired up before a full
+# run. Replace the model with one your endpoint serves. With --offline and
+# OLLAMA_MAX_RETRIES=0 it runs the LLM code path against the deterministic stub.
+name: repro_check
+n_episodes: 30
+seeds: [0]
+workers: 1
+models: ["your-model:tag"]

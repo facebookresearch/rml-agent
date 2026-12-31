@@ -1,0 +1,53 @@
+{
+ "cv-sample-weighting": {
+  "settings": {
+   "resnet32-cifar10lt": {
+    "sigma_same": 0.7646,
+    "sigma_new": 0.8499,
+    "mu": -0.3452,
+    "tau": 0.1469,
+    "admission_bias": -0.0642,
+    "seed42_bias": 0.0847,
+    "collapse_a": 0.0019,
+    "collapse_b": 4.9981
+   },
+   "resnet32-cifar100lt": {
+    "sigma_same": 0.4863,
+    "sigma_new": 0.673,
+    "mu": -0.7885,
+    "tau": 0.4348,
+    "admission_bias": 0.0716,
+    "seed42_bias": 0.1383,
+    "collapse_a": 0.0019,
+    "collapse_b": 4.9981
+   },
+   "vgg16bn-cifar100lt": {
+    "sigma_same": 0.3826,
+    "sigma_new": 0.3826,
+    "mu": 0.5091,
+    "tau": 0.6707,
+    "admission_bias": 0.4323,
+    "seed42_bias": 0.3353,
+    "collapse_a": 0.0069,
+    "collapse_b": 1.9931
+   }
+  },
+  "delta": 0.3279,
+  "h": 0.91,
+  "p_top": 0.55,
+  "z": 0.0,
+  "descendants": 2.0,
+  "alpha": 0.1,
+  "source": "refit 2026-11-29 08:26:02, A100 only",
+  "fallback": {
+   "sigma_same": 0.3,
+   "sigma_new": 0.5,
+   "mu": 0.0,
+   "tau": 1.0,
+   "admission_bias": 0.0,
+   "seed42_bias": 0.0,
+   "collapse_a": 0.2,
+   "collapse_b": 9.8
+  }
+ }
+}
