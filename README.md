@@ -8,10 +8,10 @@
 LLM agents that do ML research decide from single experiments, and a single experiment can
 mislead them. **RML-Agent** collects methods that make that evidence reliable.
 
-| Method | What it checks | Directory |
-|---|---|---|
-| [DEC-MEM](#dec-mem-confounded-failures) | why an experiment failed | [`decmem/`](decmem/) |
-| [REPRISE](#reprise-lucky-wins) | whether a win holds on fresh seeds | [`reprise/`](reprise/) |
+| Method | What it checks | Directory | Status |
+|---|---|---|---|
+| [DEC-MEM](#dec-mem-confounded-failures) | why an experiment failed | [`decmem/`](decmem/) | ![finished](https://img.shields.io/badge/-finished-2ea44f.svg) |
+| [REPRISE](#reprise-lucky-wins) | whether a win holds on fresh seeds | [`reprise/`](reprise/) | ![in progress](https://img.shields.io/badge/-in%20progress-orange.svg) |
 
 ## DEC-MEM: Confounded Failures
 
