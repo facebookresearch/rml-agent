@@ -108,7 +108,7 @@ must report `test_acc` for each setting. Generated code runs without a sandbox.
       url={https://arxiv.org/abs/2612.14007},
 }
 ```
-The bibtes of Reprise will soon be available. 
+The bibtex of Reprise will soon be available. 
 
 ## License
 
