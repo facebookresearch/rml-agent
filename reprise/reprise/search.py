@@ -55,6 +55,7 @@ from .mlsbench_seam import (
     ScoreSpecBundle,
     SlotEvaluator,
 )
+from .novelty import same_program
 from .state import (
     BASELINE_IDEA,
     fenced,
@@ -1000,9 +1001,8 @@ class ProbeSearch(MemoryMixin, VerificationMixin, MeasurementMixin):
         )
 
     def twin_probe(self, idea: Idea, setting: str, seed: int) -> dict[str, Any] | None:
-        code = " ".join(idea.code.split())
         for other in self.ideas:
-            if other is idea or " ".join(other.code.split()) != code:
+            if other is idea or not same_program(other.code, idea.code):
                 continue
             for c in other.cells:
                 same_seed = int(c.get("seed", self.lab.seed)) == seed

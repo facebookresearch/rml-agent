@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from .mlsbench_seam import ScoreSpecBundle
+from .novelty import same_program
 from .novelty import tokens as novelty_tokens
 from .state import BASELINE_IDEA, Idea, SearchState
 
@@ -620,8 +621,7 @@ class MeasurementMixin(SearchState):
         written = [
             i for i in self.ideas if i.code and i is not idea and i.code != idea.code
         ]
-        layout = " ".join(idea.code.split())
-        written = [i for i in written if " ".join(i.code.split()) != layout]
+        written = [i for i in written if not same_program(i.code, idea.code)]
         key = (idea.idea_id, hash(idea.code), len(written))
         if key not in self._siblings:
             mine_tokens = novelty_tokens(idea.code)

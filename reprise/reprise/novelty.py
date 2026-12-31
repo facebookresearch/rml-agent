@@ -67,3 +67,34 @@ def tokens(code: str) -> list[str]:
         else:
             out.append(tok.string)
     return out
+
+
+def _exact_tokens(code: str) -> list[str] | None:
+    """Every token that can change what the program does, layout removed.
+
+    Unlike ``tokens``, constants are kept exactly: whitespace inside a string
+    literal is part of the program, not layout. Indentation is kept as a
+    marker, since it changes block structure, but its width is not.
+    """
+    out: list[str] = []
+    try:
+        stream = list(tokenize.generate_tokens(io.StringIO(code).readline))
+    except (tokenize.TokenError, SyntaxError):
+        return None
+    for tok in stream:
+        if tok.type in (tokenize.COMMENT, tokenize.NL, tokenize.ENCODING):
+            continue
+        if tok.type in (tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT):
+            out.append(tokenize.tok_name[tok.type])
+        elif tok.type != tokenize.ENDMARKER:
+            out.append(tok.string)
+    return out
+
+
+def same_program(a: str, b: str) -> bool:
+    """True when two programs differ only in layout, so a run of one is a run
+    of the other. Untokenizable code is the same only when identical."""
+    if a == b:
+        return True
+    left, right = _exact_tokens(a), _exact_tokens(b)
+    return left is not None and left == right

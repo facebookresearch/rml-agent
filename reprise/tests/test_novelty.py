@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import unittest
 
-from reprise.novelty import novelty_rules, tokens
+from reprise.novelty import novelty_rules, same_program, tokens
 
 # A stand-in with the layout of MLS-Bench's agent system prompt.
 PROMPT = """\
@@ -51,3 +51,28 @@ class TokensTest(unittest.TestCase):
         self.assertEqual(tokens(a), tokens(b))
         self.assertIn("<num>", tokens(b))
         self.assertNotEqual(tokens(b), tokens("def f(x):\n    return x + 3.5\n"))
+
+
+class SameProgramTest(unittest.TestCase):
+    def test_layout_only_differences_are_the_same_program(self) -> None:
+        a = "def f(x):\n    return  x + 1  # add\n"
+        b = "def f(x):\n        return x+1\n"
+        self.assertTrue(same_program(a, b))
+
+    def test_whitespace_inside_a_string_is_not_layout(self) -> None:
+        self.assertFalse(same_program('x = "a  b"\n', 'x = "a b"\n'))
+        self.assertFalse(same_program('x = "p\tq"\n', 'x = "p q"\n'))
+
+    def test_different_constants_are_not_the_same_program(self) -> None:
+        self.assertFalse(same_program("x = 2\n", "x = 3\n"))
+
+    def test_moving_a_step_out_of_a_loop_is_not_layout(self) -> None:
+        inside = (
+            "def forward(x):\n"
+            "    for _ in range(2):\n"
+            "        x = x * 2\n"
+            "        x = x + 1\n"
+            "    return x\n"
+        )
+        outside = inside.replace("        x = x + 1", "    x = x + 1")
+        self.assertFalse(same_program(inside, outside))
