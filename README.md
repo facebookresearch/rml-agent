@@ -116,7 +116,7 @@ must report `test_acc` for each setting. Generated code runs without a sandbox.
 }
 ```
 
-REPRISE runs on MLS-Bench:
+REPRISE can be evaluated on MLS-Bench:
 
 ```bibtex
 @article{lyu2026mlsbench,
