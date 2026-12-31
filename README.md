@@ -108,17 +108,7 @@ must report `test_acc` for each setting. Generated code runs without a sandbox.
       url={https://arxiv.org/abs/2612.14007},
 }
 ```
-
-REPRISE can be evaluated on MLS-Bench:
-
-```bibtex
-@article{lyu2026mlsbench,
-  title   = {{MLS}-Bench: A Holistic and Rigorous Assessment of {AI} Systems on Building Better {AI}},
-  author  = {Lyu, Bohan and Yang, Yucheng and Huang, Siqiao and others},
-  journal = {arXiv preprint arXiv:2605.08678},
-  year    = {2026}
-}
-```
+The bibtes of Reprise will soon be available. 
 
 ## License
 
