@@ -12,10 +12,12 @@ reads. ``tokens`` decides which programs are constant variants of one another (Â
 
 from __future__ import annotations
 
+import ast
 import importlib
 import io
 import re
 import tokenize
+from functools import lru_cache
 
 
 def novelty_rules(system_prompt: str | None = None) -> str:
@@ -67,3 +69,21 @@ def tokens(code: str) -> list[str]:
         else:
             out.append(tok.string)
     return out
+
+
+
+@lru_cache(maxsize=4096)
+def _syntax_tree(code: str) -> str | None:
+    try:
+        return ast.dump(ast.parse(code))
+    except SyntaxError:
+        return None
+
+
+def same_program(a: str, b: str) -> bool:
+    """True when two programs differ only in layout, so a run of one is a run
+    of the other. Unparseable code is the same only when identical."""
+    if a == b:
+        return True
+    tree = _syntax_tree(a)
+    return tree is not None and tree == _syntax_tree(b)
