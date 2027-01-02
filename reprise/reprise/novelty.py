@@ -12,10 +12,12 @@ reads. ``tokens`` decides which programs are constant variants of one another (Â
 
 from __future__ import annotations
 
+import ast
 import importlib
 import io
 import re
 import tokenize
+from functools import lru_cache
 
 
 def novelty_rules(system_prompt: str | None = None) -> str:
@@ -69,32 +71,19 @@ def tokens(code: str) -> list[str]:
     return out
 
 
-def _exact_tokens(code: str) -> list[str] | None:
-    """Every token that can change what the program does, layout removed.
 
-    Unlike ``tokens``, constants are kept exactly: whitespace inside a string
-    literal is part of the program, not layout. Indentation is kept as a
-    marker, since it changes block structure, but its width is not.
-    """
-    out: list[str] = []
+@lru_cache(maxsize=4096)
+def _syntax_tree(code: str) -> str | None:
     try:
-        stream = list(tokenize.generate_tokens(io.StringIO(code).readline))
-    except (tokenize.TokenError, SyntaxError):
+        return ast.dump(ast.parse(code))
+    except SyntaxError:
         return None
-    for tok in stream:
-        if tok.type in (tokenize.COMMENT, tokenize.NL, tokenize.ENCODING):
-            continue
-        if tok.type in (tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT):
-            out.append(tokenize.tok_name[tok.type])
-        elif tok.type != tokenize.ENDMARKER:
-            out.append(tok.string)
-    return out
 
 
 def same_program(a: str, b: str) -> bool:
     """True when two programs differ only in layout, so a run of one is a run
-    of the other. Untokenizable code is the same only when identical."""
+    of the other. Unparseable code is the same only when identical."""
     if a == b:
         return True
-    left, right = _exact_tokens(a), _exact_tokens(b)
-    return left is not None and left == right
+    tree = _syntax_tree(a)
+    return tree is not None and tree == _syntax_tree(b)
